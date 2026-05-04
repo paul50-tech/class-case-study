@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<courses generatedFor="Greenfield Institute">
+  <course code="WEB101">
+    <title>Web Development Fundamentals</title>
+    <department>Computing</department>
+    <instructor>Dr. Brian Otieno</instructor>
+    <capacity>35</capacity>
+    <schedule>Mon/Wed 09:00-10:30</schedule>
+  </course>
+  <course code="DBS210">
+    <title>Database Systems</title>
+    <department>Computing</department>
+    <instructor>Prof. Grace Mwangi</instructor>
+    <capacity>30</capacity>
+    <schedule>Tue/Thu 11:00-12:30</schedule>
+  </course>
+  <course code="NET150">
+    <title>Computer Networks</title>
+    <department>Information Technology</department>
+    <instructor>Mr. Peter Kamau</instructor>
+    <capacity>28</capacity>
+    <schedule>Fri 08:30-11:30</schedule>
+  </course>
+</courses>
