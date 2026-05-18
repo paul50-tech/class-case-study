@@ -10,6 +10,21 @@ require_once __DIR__ . '/../app/courses.php';
 $page = $_GET['page'] ?? (current_user() ? 'courses' : 'login');
 $user = current_user();
 
+if ($page === 'course-xml') {
+    require_login();
+    header('Content-Type: application/xml; charset=UTF-8');
+    readfile(__DIR__ . '/../data/courses.xml');
+    exit;
+}
+
+if (in_array($page, ['courses', 'my-courses'], true)) {
+    require_login();
+}
+
+if ($page === 'admin') {
+    require_admin();
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $action = $_POST['action'] ?? '';
@@ -146,7 +161,6 @@ $flash = flash();
 
     <?php elseif ($page === 'courses'): ?>
       <?php
-        require_login();
         $search = trim($_GET['search'] ?? '');
         $department = trim($_GET['department'] ?? '');
         $courses = all_courses($search, $department);
@@ -157,7 +171,7 @@ $flash = flash();
           <p class="eyebrow">Available courses</p>
           <h1>Course catalog</h1>
         </div>
-        <a class="secondary" href="../data/courses.xml">View XML course data</a>
+        <a class="secondary" href="index.php?page=course-xml">View XML course data</a>
       </section>
       <form class="filters" method="get">
         <input type="hidden" name="page" value="courses">
@@ -197,7 +211,6 @@ $flash = flash();
 
     <?php elseif ($page === 'my-courses'): ?>
       <?php
-        require_login();
         $myCourses = student_courses((int) $_SESSION['user']['id']);
       ?>
       <section class="page-head">
@@ -232,7 +245,6 @@ $flash = flash();
 
     <?php elseif ($page === 'admin'): ?>
       <?php
-        require_admin();
         $editCourse = isset($_GET['edit']) ? find_course((int) $_GET['edit']) : null;
         $summary = registration_summary();
         $adminCourses = all_courses();

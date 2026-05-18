@@ -38,6 +38,25 @@ This project implements the case study as a three-tier web application:
 
 5. Open `http://localhost:8000`.
 
+## Vercel Deployment
+
+This project can be deployed to Vercel using the community PHP runtime configured in `vercel.json`.
+
+Before deploying:
+
+1. Create a hosted MySQL database with a provider such as Railway, PlanetScale, Aiven, TiDB Cloud, or another MySQL host.
+2. Import `database.sql` into the hosted database.
+3. Add these environment variables in the Vercel project settings:
+
+   ```text
+   DB_HOST=your_remote_mysql_host
+   DB_NAME=greenfield_registration
+   DB_USER=your_database_user
+   DB_PASS=your_database_password
+   ```
+
+The app still works locally with the default database settings in `app/config.php`. For deployment, Vercel uses the environment variables above.
+
 ## Demo Accounts
 
 Both seeded demo accounts use the password `password`.
@@ -45,14 +64,18 @@ Both seeded demo accounts use the password `password`.
 - Admin: `admin@greenfield.test`
 - Student: `student@greenfield.test`
 
-## Suggested Screenshots
+## Included Report and Screenshots
 
-Capture these screens for submission:
+The short report is available in multiple formats:
 
-- Login interface: `public/index.php?page=login`
-- Course listing page: `public/index.php?page=courses`
-- Student registered courses page: `public/index.php?page=my-courses`
-- Admin dashboard: `public/index.php?page=admin`
-- Database structure from phpMyAdmin or MySQL Workbench
+- `docs/report.pdf`
+- `docs/report.docx`
+- `docs/report.md`
 
-Place screenshots in the `screenshots/` folder.
+The required screenshots are included in `screenshots/`:
+
+- `01-login.png`: login interface
+- `02-course-listing.png`: course listing page
+- `03-my-courses.png`: student registered courses page
+- `04-admin-dashboard.png`: admin dashboard
+- `05-database-structure.png`: database structure

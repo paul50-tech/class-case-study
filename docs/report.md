@@ -33,6 +33,16 @@ The database layer is defined in `database.sql`. It creates a MySQL database nam
 
 The `registrations` table includes a unique key on `(user_id, course_id)`, which prevents duplicate registrations at the database level. Foreign keys keep student, course, and registration records consistent.
 
+## Technologies Used and Their Roles
+
+- HTML: structures the pages for login, course browsing, student registrations, and administration.
+- CSS: provides the responsive visual design, layout, spacing, colors, cards, forms, and tables.
+- JavaScript: improves interaction by submitting filters dynamically and confirming course deletion before the request is sent.
+- PHP: handles authentication, validation, authorization, registration rules, course management, and responses to form submissions.
+- MySQL: stores users, courses, and student course registrations in related tables.
+- SQL: defines the database, table relationships, constraints, and seed records.
+- XML: represents course information in a structured exchange format through `data/courses.xml`.
+
 ## XML Usage
 
 The file `data/courses.xml` demonstrates XML as a structured format for representing course information. It can be used for course data exchange, reporting, or integration with another system that expects XML.
@@ -47,15 +57,29 @@ The file `data/courses.xml` demonstrates XML as a structured format for represen
 6. The student's registered courses page reads the joined registration and course records from MySQL.
 7. Administrators can add, update, or delete course records. The admin dashboard also displays enrollment totals for each course.
 
-## Screenshots to Include
+## Screenshots
 
-The required screenshots should be captured after importing `database.sql` and running the PHP application. Save them in the `screenshots/` folder before final submission.
+The screenshots below demonstrate the key parts of the system.
 
-- `screenshots/01-login.png`: Login interface showing the Greenfield Institute system.
-- `screenshots/02-course-listing.png`: Course catalog with available courses and filters.
-- `screenshots/03-my-courses.png`: Student dashboard showing registered courses.
-- `screenshots/04-admin-dashboard.png`: Admin dashboard for course management and registration monitoring.
-- `screenshots/05-database-structure.png`: MySQL database structure from phpMyAdmin, MySQL Workbench, or another database tool.
+### Login Interface
+
+![Login interface](../screenshots/01-login.png)
+
+### Course Listing Page
+
+![Course listing page](../screenshots/02-course-listing.png)
+
+### Student Registered Courses Page
+
+![Student registered courses page](../screenshots/03-my-courses.png)
+
+### Admin Dashboard
+
+![Admin dashboard](../screenshots/04-admin-dashboard.png)
+
+### Database Structure
+
+![Database structure](../screenshots/05-database-structure.png)
 
 ## Security and Reliability
 
